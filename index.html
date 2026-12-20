@@ -3,1248 +3,633 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aakash Sharma — Data Analyst</title>
+  <title>Aakash Sharma | Data Analyst and Master Data Consultant</title>
+  <meta name="description" content="Aakash Sharma: data analyst and master data consultant. SQL, Python, Power BI, SAP S/4HANA master data governance with Master Data Online (MDO)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #080b10;
-      --bg2: #0d1117;
-      --bg3: #111820;
-      --surface: #161e28;
-      --surface2: #1c2735;
-      --border: rgba(255,255,255,0.07);
-      --border2: rgba(255,255,255,0.12);
-      --accent: #00d4ff;
-      --accent2: #0099bb;
-      --accent-dim: rgba(0, 212, 255, 0.08);
-      --accent-glow: rgba(0, 212, 255, 0.15);
-      --text: #e8edf3;
-      --text2: #8a9ab0;
-      --text3: #4a5968;
-      --green: #00e5a0;
-      --amber: #ffb830;
-      --font-display: 'Syne', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
+      --paper: #e8ecef;
+      --sheet: #fbfcfd;
+      --ink: #0f1e2e;
+      --muted: #566676;
+      --rule: #c6d0d8;
+      --rule-soft: #dbe2e8;
+      --pass: #12785a;
+      --pass-tint: #e2f1ec;
+      --learn: #9a6510;
+      --learn-tint: #f6ecd9;
+      --font: 'Schibsted Grotesk', system-ui, sans-serif;
+      --wrap: 1120px;
     }
 
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.7;
-      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.6;
+      font-feature-settings: "tnum" 1;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ─── NOISE OVERLAY ─── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--pass);
+      outline-offset: 3px;
     }
 
-    /* ─── NAV ─── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1.2rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(8, 11, 16, 0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 2rem; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(232, 236, 239, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
     }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text2);
-      text-decoration: none;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    /* ─── SECTIONS ─── */
-    section { position: relative; z-index: 1; }
-
-    /* ─── HERO ─── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 2.5rem 5rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 4rem;
-      align-items: center;
-      width: 100%;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--accent-dim);
-      border: 1px solid rgba(0,212,255,0.2);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.9rem;
-      border-radius: 2rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-tag::before {
-      content: '';
-      width: 6px; height: 6px;
-      background: var(--green);
-      border-radius: 50%;
-      animation: pulse 2s ease infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.7); }
-    }
-
-    .hero-name {
-      font-family: var(--font-display);
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-name span { color: var(--accent); }
-
-    .hero-role {
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      font-weight: 600;
-      color: var(--text2);
-      margin-bottom: 1.5rem;
-      letter-spacing: -0.01em;
-    }
-
-    .hero-bio {
-      font-size: 1rem;
-      color: var(--text2);
-      line-height: 1.8;
-      max-width: 480px;
-      margin-bottom: 2.5rem;
-      font-weight: 300;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-name { font-weight: 800; font-size: 1.05rem; text-decoration: none; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.75rem;
-      border-radius: 0.35rem;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 500;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font: 600 0.95rem/1 var(--font);
+      padding: 0.85rem 1.3rem;
+      border-radius: 6px;
       text-decoration: none;
-      transition: all 0.2s ease;
       cursor: pointer;
-      border: none;
+      border: 1.5px solid var(--ink);
+      transition: background 0.15s, color 0.15s;
     }
+    .btn-solid { background: var(--ink); color: var(--sheet); }
+    .btn-solid:hover { background: var(--pass); border-color: var(--pass); }
+    .btn-line { background: transparent; color: var(--ink); }
+    .btn-line:hover { background: var(--ink); color: var(--sheet); }
+    .btn svg { width: 16px; height: 16px; }
+    .nav .btn { padding: 0.6rem 1rem; font-size: 0.88rem; }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #000;
+    /* Hero */
+    .hero { padding: 5.5rem 0 5rem; }
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; }
+
+    .status {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-size: 0.9rem; font-weight: 500; color: var(--pass);
+      margin-bottom: 1.6rem;
     }
+    .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pass); }
 
-    .btn-primary:hover {
-      background: #fff;
-      transform: translateY(-2px);
+    .hero h1 {
+      font-size: clamp(3rem, 7.2vw, 5.6rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      margin-bottom: 1.6rem;
     }
+    .hero-role { font-size: 1.3rem; font-weight: 600; line-height: 1.35; margin-bottom: 1.1rem; max-width: 30ch; }
+    .hero-bio { color: var(--muted); max-width: 52ch; margin-bottom: 2.2rem; }
+    .hero-cta { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border2);
+    /* The record: the one memorable element */
+    .record {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      box-shadow: 0 1px 0 var(--rule), 0 24px 48px -28px rgba(15, 30, 46, 0.35);
     }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
+    .record-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid var(--rule);
     }
-
-    /* Hero right — stat card */
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
+    .record-title { font-weight: 700; font-size: 1rem; }
+    .record-id { color: var(--muted); font-size: 0.85rem; }
+    .record-row {
+      display: grid; grid-template-columns: 7.5rem 1fr 1.5rem;
+      gap: 1rem; align-items: start;
+      padding: 0.85rem 1.4rem;
+      border-bottom: 1px solid var(--rule-soft);
     }
-
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 200px; height: 200px;
-      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-      pointer-events: none;
+    .record-row dt { color: var(--muted); font-size: 0.88rem; padding-top: 0.1rem; }
+    .record-row dd { font-size: 0.97rem; font-weight: 500; line-height: 1.45; }
+    .check {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1.5px solid var(--rule);
+      display: grid; place-items: center;
+      transition: background 0.25s, border-color 0.25s;
     }
-
-    .card-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(0,229,160,0.1);
-      border: 1px solid rgba(0,229,160,0.25);
-      color: var(--green);
-      font-size: 0.75rem;
-      font-weight: 500;
-      padding: 0.3rem 0.75rem;
-      border-radius: 2rem;
-      margin-bottom: 1.5rem;
+    .check svg { width: 12px; height: 12px; stroke: var(--sheet); stroke-width: 3; fill: none; opacity: 0; transition: opacity 0.2s; }
+    .record-row.ok .check { background: var(--pass); border-color: var(--pass); }
+    .record-row.ok .check svg { opacity: 1; }
+    .record-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.9rem 1.4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
-
-    .card-badge svg { width: 12px; height: 12px; }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+    .record-foot strong { color: var(--pass); font-weight: 600; }
+    .rerun {
+      font: 500 0.85rem var(--font); color: var(--muted);
+      background: none; border: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
     }
+    .rerun:hover { color: var(--ink); }
 
-    .stat-item {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 0.6rem;
-      padding: 1rem;
-    }
+    /* Sections */
+    .section { padding: 5.5rem 0; border-top: 1px solid var(--rule); }
+    .section-head { display: grid; grid-template-columns: 16rem 1fr; gap: 3rem; margin-bottom: 3rem; align-items: baseline; }
+    .section-head h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .section-head p { color: var(--muted); max-width: 60ch; }
 
-    .stat-num {
-      font-family: var(--font-display);
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 0.3rem;
-    }
+    /* Experience timeline */
+    .job { display: grid; grid-template-columns: 16rem 1fr; gap: 3rem; padding: 2rem 0; border-top: 1px solid var(--rule-soft); }
+    .job:first-of-type { border-top: none; padding-top: 0; }
+    .job-when { color: var(--muted); font-size: 0.95rem; }
+    .job-when strong { display: block; color: var(--ink); font-weight: 600; font-size: 1rem; }
+    .job h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+    .job-org { color: var(--muted); margin-bottom: 1rem; }
+    .job ul { list-style: none; display: grid; gap: 0.6rem; max-width: 68ch; }
+    .job li { padding-left: 1.2rem; position: relative; }
+    .job li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; background: var(--ink); }
 
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--text3);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-    }
-
-    .tech-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tech-chip {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      color: var(--text2);
-      font-size: 0.75rem;
+    .domains { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0.2rem; }
+    .chip {
+      font-size: 0.85rem; font-weight: 500;
       padding: 0.3rem 0.7rem;
-      border-radius: 0.3rem;
-      font-weight: 400;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--sheet);
     }
+    .chip-pass { border-color: transparent; background: var(--pass-tint); color: var(--pass); }
+    .chip-learn { border-color: transparent; background: var(--learn-tint); color: var(--learn); }
 
-    /* ─── SECTION HEADER ─── */
-    .section-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 6rem 2.5rem;
+    /* Projects */
+    .proj-data { display: grid; gap: 1.25rem; margin-bottom: 3.5rem; }
+    .proj-wide {
+      display: grid; grid-template-columns: 11rem 1fr auto;
+      gap: 2.5rem; align-items: start;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.8rem 2rem;
     }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
+    .metric { font-size: 2.6rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .metric-label { color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; line-height: 1.35; }
+    .proj-wide h3, .proj-small h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+    .proj-wide p, .proj-small p { color: var(--muted); max-width: 64ch; }
+    .stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .stack .chip { background: transparent; }
+    .proj-links { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; white-space: nowrap; }
+    .text-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-weight: 600; font-size: 0.92rem;
+      text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
     }
+    .text-link:hover { color: var(--pass); }
+    .text-link svg { width: 15px; height: 15px; }
 
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
+    .group-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 1.2rem; }
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .proj-small {
+      display: flex; flex-direction: column;
+      border-top: 3px solid var(--ink);
+      padding-top: 1.2rem;
     }
+    .proj-small p { flex: 1; font-size: 0.97rem; }
+    .proj-small .proj-links { flex-direction: row; align-items: center; gap: 1.2rem; margin-top: 1.2rem; }
+    .award { color: var(--pass); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem; }
 
-    .section-sub {
-      font-size: 1rem;
-      color: var(--text2);
-      max-width: 540px;
-      font-weight: 300;
+    /* Skills */
+    .skills { border-top: 1px solid var(--rule); }
+    .skill-row { display: grid; grid-template-columns: 16rem 1fr; gap: 3rem; padding: 1.3rem 0; border-bottom: 1px solid var(--rule); }
+    .skill-row h3 { font-size: 1rem; font-weight: 700; }
+    .skill-row h3 span { display: block; color: var(--muted); font-weight: 400; font-size: 0.88rem; margin-top: 0.2rem; }
+    .skill-row .domains { margin: 0; }
+
+    /* Credentials */
+    .creds { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .cred-list { list-style: none; border-top: 1px solid var(--rule); }
+    .cred-list li { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule-soft); }
+    .cred-list .what { font-weight: 500; }
+    .cred-list .who { color: var(--muted); font-size: 0.92rem; text-align: right; white-space: nowrap; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 16rem 1fr; gap: 3rem; }
+    .about-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .about-text { display: grid; gap: 1.1rem; max-width: 64ch; font-size: 1.08rem; }
+    .about-text p:first-child { font-size: 1.35rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+
+    /* Contact */
+    .contact { background: var(--ink); color: var(--sheet); border-top: none; }
+    .contact .section-head h2 { color: var(--sheet); }
+    .contact .section-head p { color: #a9b6c3; }
+    .contact-grid { display: grid; grid-template-columns: 16rem 1fr; gap: 3rem; }
+    .contact-links { list-style: none; display: grid; gap: 0.8rem; align-content: start; }
+    .contact-links a { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.6rem; }
+    .contact-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .contact-links svg { width: 18px; height: 18px; }
+    .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 640px; }
+    .form label { display: grid; gap: 0.4rem; font-size: 0.9rem; color: #c3ccd5; }
+    .form .full { grid-column: 1 / -1; }
+    .form input, .form textarea {
+      font: 400 1rem var(--font);
+      color: var(--sheet);
+      background: transparent;
+      border: 1px solid #3a4d60;
+      border-radius: 4px;
+      padding: 0.8rem 0.9rem;
     }
+    .form textarea { min-height: 130px; resize: vertical; }
+    .form input::placeholder, .form textarea::placeholder { color: #6f8294; }
+    .form-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.2rem; }
+    .contact .btn-solid { background: var(--sheet); color: var(--ink); border-color: var(--sheet); }
+    .contact .btn-solid:hover { background: #7fd1b4; border-color: #7fd1b4; }
+    .form-status { font-size: 0.92rem; color: #c3ccd5; }
+    .contact :focus-visible { outline-color: #7fd1b4; }
 
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
+    footer { background: var(--ink); color: #8395a7; font-size: 0.88rem; border-top: 1px solid #263749; }
+    footer .wrap { display: flex; justify-content: space-between; padding-top: 1.5rem; padding-bottom: 1.5rem; gap: 1rem; }
+
+    .sprite { display: none; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .section-head, .job, .skill-row, .about, .contact-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+      .proj-wide { grid-template-columns: 1fr; gap: 1rem; }
+      .proj-links { flex-direction: row; gap: 1.2rem; align-items: center; }
+      .proj-grid { grid-template-columns: 1fr 1fr; }
+      .creds { grid-template-columns: 1fr; }
     }
-
-    /* ─── PROJECTS ─── */
-    #projects { background: var(--bg2); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: 1.75rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s, transform 0.3s;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .project-card.featured {
-      border-color: rgba(0,212,255,0.25);
-      background: linear-gradient(135deg, var(--surface) 0%, rgba(0,212,255,0.03) 100%);
-    }
-
-    .project-card::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .project-card:hover::after { opacity: 1; }
-
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1rem;
-    }
-
-    .project-icon {
-      width: 42px; height: 42px;
-      border-radius: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      background: var(--accent-dim);
-      border: 1px solid rgba(0,212,255,0.15);
-    }
-
-    .project-links {
-      display: flex;
-      gap: 0.6rem;
-    }
-
-    .icon-link {
-      width: 32px; height: 32px;
-      border: 1px solid var(--border2);
-      border-radius: 0.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text2);
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .icon-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .icon-link svg { width: 14px; height: 14px; }
-
-    .award-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: rgba(255,184,48,0.1);
-      border: 1px solid rgba(255,184,48,0.25);
-      color: var(--amber);
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 0.25rem 0.6rem;
-      border-radius: 2rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .project-name {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.01em;
-    }
-
-    .project-desc {
-      font-size: 0.9rem;
-      color: var(--text2);
-      line-height: 1.7;
-      font-weight: 300;
-      flex: 1;
-      margin-bottom: 1.25rem;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      color: var(--text3);
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      padding: 0.2rem 0.6rem;
-      border-radius: 0.25rem;
-      font-weight: 400;
-    }
-
-    /* ─── SKILLS ─── */
-    #skills { background: var(--bg); }
-
-    .skills-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      margin-top: 3rem;
-    }
-
-    .skill-group-title {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text2);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-
-    .skill-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .skill-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .skill-name-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      color: var(--text);
-      font-weight: 400;
-    }
-
-    .skill-pct { color: var(--text3); font-size: 0.8rem; }
-
-    .skill-bar-bg {
-      height: 3px;
-      background: var(--surface2);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .skill-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent2), var(--accent));
-      border-radius: 2px;
-      animation: fillBar 1.2s ease forwards;
-      transform-origin: left;
-    }
-
-    @keyframes fillBar {
-      from { width: 0; }
-    }
-
-    .tools-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 0.5rem;
-    }
-
-    .tool-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text2);
-      font-size: 0.82rem;
-      padding: 0.4rem 0.9rem;
-      border-radius: 0.35rem;
-      font-weight: 400;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .tool-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* ─── ABOUT ─── */
-    #about { background: var(--bg2); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      margin-top: 3rem;
-      align-items: start;
-    }
-
-    .about-text p {
-      font-size: 0.98rem;
-      color: var(--text2);
-      line-height: 1.9;
-      font-weight: 300;
-      margin-bottom: 1.25rem;
-    }
-
-    .about-text p strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .highlight-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .highlight-icon {
-      font-size: 1.1rem;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-
-    .highlight-title {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 0.2rem;
-    }
-
-    .highlight-sub {
-      font-size: 0.8rem;
-      color: var(--text3);
-    }
-
-    /* ─── CONTACT ─── */
-    #contact { background: var(--bg); }
-
-    .contact-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      margin-top: 3rem;
-      align-items: start;
-    }
-
-    .contact-text {
-      font-size: 0.98rem;
-      color: var(--text2);
-      line-height: 1.9;
-      font-weight: 300;
-      margin-bottom: 2rem;
-    }
-
-    .social-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .social-link {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.9rem 1.2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.6rem;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 400;
-      transition: all 0.2s;
-    }
-
-    .social-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateX(4px);
-    }
-
-    .social-link svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--text2); }
-    .social-link:hover svg { color: var(--accent); }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-
-    .form-label {
-      font-size: 0.78rem;
-      color: var(--text3);
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .form-input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.4rem;
-      padding: 0.75rem 1rem;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.2s;
-      resize: vertical;
-    }
-
-    .form-input:focus { border-color: var(--accent); }
-    .form-input::placeholder { color: var(--text3); }
-
-    textarea.form-input { min-height: 120px; }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      padding: 2rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    footer p {
-      font-size: 0.82rem;
-      color: var(--text3);
-    }
-
-    footer a { color: var(--accent); text-decoration: none; }
-
-    /* ─── SCROLL ANIMATIONS ─── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.25rem; }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 1.25rem; }
       .nav-links { display: none; }
-      #hero { padding: 7rem 1.25rem 3rem; }
-      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .hero-card { display: none; }
-      .section-wrap { padding: 4rem 1.25rem; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .skills-layout { grid-template-columns: 1fr; gap: 2rem; }
-      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .highlights-grid { grid-template-columns: 1fr; }
-      .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
-      footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+      .hero { padding: 3.5rem 0; }
+      .section { padding: 4rem 0; }
+      .proj-grid, .form { grid-template-columns: 1fr; }
+      .record-row { grid-template-columns: 6rem 1fr 1.5rem; padding: 0.8rem 1rem; }
+      .record-head, .record-foot { padding-left: 1rem; padding-right: 1rem; }
+      .cred-list li { flex-direction: column; gap: 0.2rem; }
+      .cred-list .who { text-align: left; white-space: normal; }
+      footer .wrap { flex-direction: column; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#hero" class="nav-logo">AS.</a>
-    <ul class="nav-links">
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="mailto:aakashsharma.tech21@gmail.com" class="btn btn-primary" style="padding:0.5rem 1.25rem;font-size:0.82rem;">Hire Me</a>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></symbol>
+    <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3v12M6 11l6 6 6-6M4 21h16"/></symbol>
+  </svg>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a href="#top" class="nav-name">Aakash Sharma</a>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="mailto:aakashsharma.tech21@gmail.com" class="btn btn-solid">Email me</a>
+    </div>
   </nav>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-tag">Open to opportunities</div>
-        <h1 class="hero-name">Aakash<br /><span>Sharma</span></h1>
-        <p class="hero-role">Aspiring Data Analyst | SQL, Python & Power BI | ETL & Dashboard Reporting</p>
-<p class="hero-bio">
-  Building ETL pipelines, SQL analytics, and interactive Power BI dashboards that turn raw business data into actionable insights. Final-year B.Tech CSE (Data Science) student at RKGIT, Ghaziabad. Also use AI-assisted MERN development to package analysis into presentable, interactive formats for stakeholders.
-</p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="https://github.com/aakashsharmatech21-netizen" target="_blank" class="btn btn-secondary">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/aakash-sharma21" target="_blank" class="btn btn-secondary">LinkedIn</a>
-        </div>
-      </div>
+  <main id="top">
 
-      <!-- Right card -->
-      <div class="hero-card reveal reveal-delay-2">
-        <div class="card-badge">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-  1st Place — College Hackathon
-</div>
-        <div class="stat-grid">
-          <div class="stat-item">
-            <div class="stat-num">8+</div>
-            <div class="stat-label">Projects built</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">7.6</div>
-            <div class="stat-label">CGPA @ RKGIT</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">SQL</div>
-            <div class="stat-label">Core skill</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">C++</div>
-            <div class="stat-label">DSA language</div>
-          </div>
-        </div>
-        <p style="font-size:0.78rem;color:var(--text3);margin-bottom:0.75rem;letter-spacing:0.05em;text-transform:uppercase;font-weight:500;">Tech stack</p>
-        <div class="tech-row">
-          <span class="tech-chip">Python</span>
-          <span class="tech-chip">SQL</span>
-          <span class="tech-chip">Power BI</span>
-          <span class="tech-chip">Excel</span>
-          <span class="tech-chip">React</span>
-          <span class="tech-chip">Node.js</span>
-          <span class="tech-chip">MongoDB</span>
-          <span class="tech-chip">C++</span>
-          </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-wrap">
-      <p class="section-label reveal">Work</p>
-      <h2 class="section-title reveal">Featured Projects</h2>
-      <p class="section-sub reveal">Real-world applications built end-to-end — from architecture to deployment.</p>
-
-      <div class="projects-grid">
-
-        <!-- Customer Shopping Behavior Analysis -->
-        <div class="project-card featured reveal">
-          <div class="project-top">
-            <div class="project-icon">🛍️</div>
-            <div class="project-links">
-              <a href="https://github.com/aakashsharmatech21-netizen/customer_behavior_analysis" target="_blank" class="icon-link" title="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-name">Customer Shopping Behavior Analysis</h3>
-          <p class="project-desc">
-            End-to-end data analytics project analyzing 3,900 customer transactions — cleaned and engineered data in Pandas, wrote 10 analytical SQL queries (MySQL, window functions) for customer segmentation and revenue trends, and built an interactive Power BI dashboard with KPI cards and slicers for stakeholder decision-making.
-          </p>
-          <a href="./assets/Customer_Behavior_Analysis_Report.pdf" target="_blank" style="display:inline-block;margin-bottom:0.4rem;font-size:0.82rem;color:var(--accent);text-decoration:none;">📄 View Project Report →</a>
-          <a href="./assets/Customer_Behavior_Analysis_Presentation.pptx" target="_blank" style="display:inline-block;margin-bottom:1rem;font-size:0.82rem;color:var(--accent);text-decoration:none;">📊 View Presentation →</a>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Pandas</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">ETL</span>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="status">Open to data, master data and SAP roles</p>
+          <h1>Aakash<br />Sharma</h1>
+          <p class="hero-role">Data analyst and master data consultant. SQL, Python, Power BI and SAP S/4HANA.</p>
+          <p class="hero-bio">I build the checks that keep business data correct, and the dashboards that make it useful. At Prospecta I build master data governance workflows and business rules in Master Data Online (MDO) for global pharma and chemicals companies running SAP. Final-year B.Tech CSE (Data Science) at RKGIT, Ghaziabad.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-solid">See my projects</a>
+            <a href="./assets/Aakash_Sharma_Resume.pdf" class="btn btn-line" download><svg aria-hidden="true"><use href="#i-down"/></svg>Download resume</a>
           </div>
         </div>
 
-        <!-- Support Ticket Analytics Pipeline -->
-        <div class="project-card featured reveal">
-          <div class="project-top">
-            <div class="project-icon">📈</div>
-            <div class="project-links">
-              <a href="https://github.com/aakashsharmatech21-netizen/ticket-analytics-pipeline" target="_blank" class="icon-link" title="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-            </div>
+        <div class="record" aria-label="Profile summary">
+          <div class="record-head">
+            <span class="record-title">Profile record</span>
+            <span class="record-id">AS-2027</span>
           </div>
-          <h3 class="project-name">Support Ticket Analytics Pipeline</h3>
-          <p class="project-desc">
-            An end-to-end ETL pipeline that cleans 1,200+ support tickets with Python and Pandas, runs SQL analytics including window functions, visualizes results in a Power BI dashboard, and integrates an LLM to auto-generate plain-English weekly business reports. Fully automated with a single command.
-          </p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Pandas</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">OpenRouter API</span>
-            <span class="tag">ETL</span>
-          </div>
-        </div>
-
-        <!-- Support Ticket Classifier -->
-        <div class="project-card featured reveal">
-          <div class="project-top">
-            <div class="project-icon">🎫</div>
-            <div class="project-links">
-              <a href="https://github.com/aakashsharmatech21-netizen/ticket-classifier" target="_blank" class="icon-link" title="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="https://ticket-classifier-zeta.vercel.app/" target="_blank" class="icon-link" title="Live Demo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-name">Support Ticket Classifier</h3>
-          <p class="project-desc">
-            An AI workflow tool that classifies customer support tickets by priority and category, and drafts a suggested reply — built using structured prompt engineering to enforce consistent, parseable AI output. Presented via an AI-assisted MERN web app deployed on Vercel and Render.
-          </p>
-          <div class="project-tags">
-            <span class="tag">Prompt Engineering</span>
-            <span class="tag">OpenRouter API</span>
-            <span class="tag">MongoDB</span>
-            <span class="tag">Express</span>
-            <span class="tag">React</span>
-          </div>
-        </div>
-
-        <!-- NearBite -->
-        <div class="project-card reveal reveal-delay-1">
-          <div class="project-top">
-            <div class="project-icon">🍔</div>
-            <div class="project-links">
-              <a href="https://github.com/aakashsharmatech21-netizen/nearbite" target="_blank" class="icon-link" title="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="https://nearbite-sooty.vercel.app/" target="_blank" class="icon-link" title="Live Demo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-name">NearBite</h3>
-          <p class="project-desc">
-           A hyperlocal home cook marketplace connecting hungry customers with home cooks in their neighborhood. Cooks list dishes with photos, prices, and availability. Customers search by pincode, browse menus, and place orders directly via WhatsApp — no middleman, no commission.
-        </p>
-          <a href="./assets/NearBite_BRD.pdf" target="_blank" style="display:inline-block;margin-bottom:1rem;font-size:0.82rem;color:var(--accent);text-decoration:none;">📄 View Business Requirements Document →</a>
-          <div class="project-tags">
-            <span class="tag">MongoDB</span>
-            <span class="tag">Express</span>
-            <span class="tag">React</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">Geolocation</span>
-            <span class="tag">Vercel</span>
-          </div>
-        </div>
-
-        <!-- Smart Notes Platform -->
-        <div class="project-card reveal reveal-delay-2">
-          <div class="project-top">
-            <div class="project-icon">📝</div>
-            <div class="project-links">
-              <a href="https://github.com/aakashsharmatech21-netizen/smart-notes-platform" target="_blank" class="icon-link" title="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="https://smart-notes-platform.vercel.app/" target="_blank" class="icon-link" title="Live Demo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="award-tag">🏆 1st Place — Srijan 2026, RKGIT</div>
-          <h3 class="project-name">Smart Notes Platform</h3>
-          <p class="project-desc">
-            A full-stack MERN notes marketplace where students can buy and sell handwritten/typed notes as PDFs. Features AI-powered summaries via OpenRouter API, role-based access (buyer/seller toggle), secure PDF-only uploads, and JWT authentication. Deployed on Vercel + Render.
-          </p>
-          <div class="project-tags">
-            <span class="tag">MongoDB</span>
-            <span class="tag">Express</span>
-            <span class="tag">React</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">AI Summaries</span>
-            <span class="tag">JWT Auth</span>
-            <span class="tag">Vercel</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-wrap">
-      <p class="section-label reveal">Expertise</p>
-      <h2 class="section-title reveal">Skills & Technologies</h2>
-      <p class="section-sub reveal">Core competencies I use to build, ship, and solve problems.</p>
-
-      <div class="skills-layout">
-        <div class="reveal">
-          <p class="skill-group-title">Development</p>
-          <div class="skill-list">
-            <div class="skill-item">
-              <div class="skill-name-row"><span>SQL</span><span class="skill-pct">75%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name-row"><span>Python</span><span class="skill-pct">70%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name-row"><span>Power BI</span><span class="skill-pct">68%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:68%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name-row"><span>MERN Stack</span><span class="skill-pct">85%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name-row"><span>DSA in C++</span><span class="skill-pct">75%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name-row"><span>REST APIs</span><span class="skill-pct">80%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name-row"><span>Git & GitHub</span><span class="skill-pct">80%</span></div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="reveal reveal-delay-1">
-          <p class="skill-group-title">Tools & Platforms</p>
-          <div class="tools-grid">
-            <span class="tool-chip">Power BI</span>
-            <span class="tool-chip">VS Code</span>
-            <span class="tool-chip">MongoDB Atlas</span>
-            <span class="tool-chip">Vercel</span>
-            <span class="tool-chip">Render</span>
-            <span class="tool-chip">Postman</span>
-            <span class="tool-chip">GitHub</span>
-            <span class="tool-chip">OpenCV</span>
-            <span class="tool-chip">LeetCode</span>
-            <span class="tool-chip">OpenRouter API</span>
-            <span class="tool-chip">JWT</span>
-            <span class="tool-chip">Vite</span>
-          </div>
-
-          <p class="skill-group-title" style="margin-top:2rem;">Currently Learning</p>
-          <div class="tools-grid">
-            <span class="tool-chip" style="border-color:rgba(0,212,255,0.3);color:var(--accent);">Advanced Excel</span>
-            <span class="tool-chip" style="border-color:rgba(0,212,255,0.3);color:var(--accent);">Business Intelligence</span>
-            <span class="tool-chip" style="border-color:rgba(0,212,255,0.3);color:var(--accent);">Advanced DSA</span>
-            <span class="tool-chip" style="border-color:rgba(0,212,255,0.3);color:var(--accent);">System Design</span>
-            <span class="tool-chip" style="border-color:rgba(0,212,255,0.3);color:var(--accent);">Computer Vision</span>
-            <span class="tool-chip" style="border-color:rgba(0,212,255,0.3);color:var(--accent);">Data Modeling</span>
-            <span class="tool-chip" style="border-color:rgba(0,212,255,0.3);color:var(--accent);">NLP & LLMs</span>
+          <dl id="record">
+            <div class="record-row"><dt>Role</dt><dd>Data Analyst, Master Data and Governance</dd><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+            <div class="record-row"><dt>Current</dt><dd>Solution Consultant Intern (Build), Prospecta</dd><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+            <div class="record-row"><dt>Domains</dt><dd>Material Master, BOM, Functional Location, Equipment</dd><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+            <div class="record-row"><dt>Stack</dt><dd>SQL, Python, Power BI, SAP S/4HANA, MDO, DAXE</dd><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+            <div class="record-row"><dt>Education</dt><dd>B.Tech CSE (Data Science), RKGIT, 2027, CGPA 7.6</dd><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+            <div class="record-row"><dt>Highlights</dt><dd>1st place, college hackathon. Ranked #1 of 45+ interns</dd><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+          </dl>
+          <div class="record-foot">
+            <span id="record-result" aria-live="polite">Checking 6 fields</span>
+            <button class="rerun" id="rerun" type="button">Run checks again</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-wrap">
-      <p class="section-label reveal">Background</p>
-      <h2 class="section-title reveal">About Me</h2>
-
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            I'm a final-year <strong>B.Tech CSE (Data Science)</strong> student at Raj Kumar Goel Institute of Technology, Ghaziabad (AKTU), graduating in 2027. I enjoy working across the data stack — SQL, Python, Power BI — as well as building full-stack web applications end to end.
-          </p>
-          <p>
-            I'm part of the <strong>Super60 batch</strong> — a competitive group focused on placements at top companies. My primary focus is <strong>data analytics — SQL, Python, and Power BI</strong> — alongside <strong>AI-assisted MERN development</strong> for building presentation layers, and strengthening my <strong>DSA fundamentals in C++</strong>.
-          </p>
-          <p>
-            Outside of coding, I play <strong>guitar and synthesizer</strong> — music has shaped the way I think about structure, rhythm, and creativity in code.
-          </p>
-          <a href="#contact" class="btn btn-primary" style="margin-top:0.5rem;display:inline-flex;">Get in Touch</a>
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Experience</h2>
+          <p>Enterprise master data work on SAP, plus product and web work before it.</p>
         </div>
 
-        <div class="reveal reveal-delay-1">
-          <div class="highlights-grid">
-          <div class="highlight-card">
-            <div class="highlight-icon">📊</div>
-            <div>
-              <div class="highlight-title">Customer Shopping Behavior Analysis</div>
-              <div class="highlight-sub">Python · Pandas · SQL · Power BI</div>
+        <article class="job">
+          <div class="job-when"><strong>Sept 2026 to now</strong>Gurgaon</div>
+          <div>
+            <h3>Solution Consultant Intern (Build), Global Delivery Center</h3>
+            <p class="job-org">Prospecta Software Solutions</p>
+            <ul>
+              <li>Build end-to-end master data governance workflows in Master Data Online (MDO), an SAP-endorsed MDM and data quality platform, for global pharmaceutical and specialty-chemicals clients running SAP S/4HANA.</li>
+              <li>Configure data model fields, forms and step-wise form assignments, and write validation and transformation rules in DAXE that I test at every workflow step.</li>
+              <li>Break down functional design documents into JIRA build tasks for flows, forms, business rules, reference datasets and SAP integration through SAP BTP CPI, each traced back to the design.</li>
+              <li>Localize forms and workflows for multilingual clients with AI-assisted translation. Completed the MDO certification.</li>
+            </ul>
+            <div class="domains" aria-label="Domains worked on">
+              <span class="chip chip-pass">Material Master</span>
+              <span class="chip chip-pass">Bill of Materials (BOM)</span>
+              <span class="chip chip-pass">Functional Location</span>
+              <span class="chip chip-pass">Equipment</span>
             </div>
           </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">📈</div>
-            <div>
-              <div class="highlight-title">Support Ticket Analytics Pipeline</div>
-              <div class="highlight-sub">ETL · SQL · Power BI · AI Reporting</div>
-            </div>
+        </article>
+
+        <article class="job">
+          <div class="job-when"><strong>July 2026</strong>Remote</div>
+          <div>
+            <h3>AI Web Development Intern</h3>
+            <p class="job-org">InAmigos Foundation</p>
+            <ul>
+              <li>Ran an 8-section UI/UX audit and proposed 5 improvement plans, each written as problem and solution.</li>
+              <li>Built and deployed a responsive awareness webpage and an AI-generated portfolio site. Ranked #1 among 45+ interns.</li>
+            </ul>
           </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">🎓</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <p>Data projects first: cleaning, SQL analysis and dashboards. Then the full-stack apps I built and shipped.</p>
+        </div>
+
+        <div class="proj-data">
+          <article class="proj-wide">
+            <div><div class="metric">3,900</div><div class="metric-label">customer transactions analysed</div></div>
             <div>
-              <div class="highlight-title">B.Tech CSE (Data Science) — RKGIT</div>
-              <div class="highlight-sub">AKTU · 2023–2027 · CGPA 7.5 · Super60 Batch</div>
+              <h3>Customer Shopping Behavior Analysis</h3>
+              <p>Cleaned and engineered the data in Pandas, wrote 10 MySQL queries with window functions to segment customers and track revenue, and built a Power BI dashboard with KPI cards and slicers for decision-makers.</p>
+              <div class="stack"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">MySQL</span><span class="chip">Power BI</span><span class="chip">ETL</span></div>
             </div>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">🏆</div>
+            <div class="proj-links">
+              <a class="text-link" href="https://github.com/aakashsharmatech21-netizen/customer_behavior_analysis" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a>
+              <a class="text-link" href="./assets/Customer_Behavior_Analysis_Report.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-doc"/></svg>Report</a>
+              <a class="text-link" href="./assets/Customer_Behavior_Analysis_Presentation.pptx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-doc"/></svg>Presentation</a>
+            </div>
+          </article>
+
+          <article class="proj-wide">
+            <div><div class="metric">1,200+</div><div class="metric-label">support tickets cleaned and analysed</div></div>
             <div>
-              <div class="highlight-title">1st Place — College-Level Hackathon</div>
-              <div class="highlight-sub">Smart Notes Platform · RKGIT, Ghaziabad</div>
+              <h3>Support Ticket Analytics Pipeline</h3>
+              <p>An ETL pipeline in Python and Pandas, SQL window-function queries for SLA breach rates and monthly trends, a Power BI dashboard for volume, SLA compliance and agent KPIs, and an LLM step that writes a plain-English weekly report. Runs with one command.</p>
+              <div class="stack"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">OpenRouter API</span></div>
             </div>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">🤖</div>
+            <div class="proj-links">
+              <a class="text-link" href="https://github.com/aakashsharmatech21-netizen/ticket-analytics-pipeline" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a>
+            </div>
+          </article>
+
+          <article class="proj-wide">
+            <div><div class="metric">77%</div><div class="metric-label">of revenue came from the top 20% of customers</div></div>
             <div>
-              <div class="highlight-title">AI Web Development Intern — InAmigos Foundation</div>
-              <div class="highlight-sub">Remote · Jul 2026 · Ranked #1 among 45+ interns</div>
+              <h3>E-Commerce Revenue Analytics</h3>
+              <p>Processed a 1M+ row UK retail dataset into a 797K-row analysis-ready set, then built a Looker Studio dashboard with KPIs, trend charts and country and product breakdowns.</p>
+              <div class="stack"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Looker Studio</span></div>
             </div>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">📜</div>
-            <div>
-              <div class="highlight-title">Python for Data Science & AI</div>
-              <div class="highlight-sub">Coursera Certification</div>
+            <div class="proj-links"></div>
+          </article>
+        </div>
+
+        <h3 class="group-title">Apps I built and shipped</h3>
+        <div class="proj-grid">
+          <article class="proj-small">
+            <p class="award">1st place, Srijan 2026, RKGIT</p>
+            <h3>Smart Notes Platform</h3>
+            <p>A MERN marketplace where students buy and sell notes as PDFs, with AI summaries, a buyer and seller toggle, PDF-only uploads and JWT login.</p>
+            <div class="stack"><span class="chip">MERN</span><span class="chip">JWT</span><span class="chip">AI summaries</span></div>
+            <div class="proj-links">
+              <a class="text-link" href="https://smart-notes-platform.vercel.app/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ext"/></svg>Live</a>
+              <a class="text-link" href="https://github.com/aakashsharmatech21-netizen/smart-notes-platform" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a>
             </div>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">📊</div>
-            <div>
-              <div class="highlight-title">Power BI Master Class</div>
-              <div class="highlight-sub">Emerging India Analytics · Jan 2026</div>
+          </article>
+
+          <article class="proj-small">
+            <h3>Support Ticket Classifier</h3>
+            <p>Classifies support tickets by priority and category and drafts a reply, using structured prompts that keep the AI output consistent and parseable.</p>
+            <div class="stack"><span class="chip">Prompt engineering</span><span class="chip">OpenRouter API</span><span class="chip">MERN</span></div>
+            <div class="proj-links">
+              <a class="text-link" href="https://ticket-classifier-zeta.vercel.app/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ext"/></svg>Live</a>
+              <a class="text-link" href="https://github.com/aakashsharmatech21-netizen/ticket-classifier" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a>
             </div>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">🤖</div>
-            <div>
-              <div class="highlight-title">Big Data & Data Science Bootcamp</div>
-              <div class="highlight-sub">C-DAC Noida · FutureSkills PRIME · May 2025</div>
+          </article>
+
+          <article class="proj-small">
+            <h3>NearBite</h3>
+            <p>A local marketplace for home cooks. Cooks list dishes with photos, prices and availability; customers search by pincode and order on WhatsApp, with no commission.</p>
+            <div class="stack"><span class="chip">MERN</span><span class="chip">Geolocation</span><span class="chip">BRD</span></div>
+            <div class="proj-links">
+              <a class="text-link" href="https://nearbite-sooty.vercel.app/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ext"/></svg>Live</a>
+              <a class="text-link" href="https://github.com/aakashsharmatech21-netizen/nearbite" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a>
+              <a class="text-link" href="./assets/NearBite_BRD.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-doc"/></svg>BRD</a>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <p>Green marks what I use at work or in my projects. Amber marks what I am learning now.</p>
+        </div>
+        <div class="skills">
+          <div class="skill-row">
+            <h3>Data analysis and BI</h3>
+            <div class="domains"><span class="chip chip-pass">SQL</span><span class="chip chip-pass">MySQL window functions</span><span class="chip chip-pass">Python</span><span class="chip chip-pass">Pandas</span><span class="chip chip-pass">NumPy</span><span class="chip chip-pass">ETL</span><span class="chip chip-pass">Data cleaning</span><span class="chip chip-pass">EDA</span><span class="chip chip-pass">Power BI</span><span class="chip chip-pass">Looker Studio</span><span class="chip chip-pass">Excel</span><span class="chip chip-pass">KPI dashboards</span></div>
           </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">🐍</div>
-            <div>
-              <div class="highlight-title">Data Analysis with Python</div>
-              <div class="highlight-sub">freeCodeCamp · 300 hours</div>
-            </div>
+          <div class="skill-row">
+            <h3>Master data and governance</h3>
+            <div class="domains"><span class="chip chip-pass">Master Data Online (MDO)</span><span class="chip chip-pass">XFuse</span><span class="chip chip-pass">DAXE scripting</span><span class="chip chip-pass">Business rules</span><span class="chip chip-pass">Workflow configuration</span><span class="chip chip-pass">Data validation</span><span class="chip chip-pass">Data quality</span><span class="chip chip-pass">Functional testing</span></div>
           </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">🗃️</div>
-            <div>
-              <div class="highlight-title">Introduction to SQL</div>
-              <div class="highlight-sub">Simplilearn</div>
-            </div>
+          <div class="skill-row">
+            <h3>SAP</h3>
+            <div class="domains"><span class="chip chip-pass">SAP S/4HANA master data</span><span class="chip chip-pass">Material Master</span><span class="chip chip-pass">BOM</span><span class="chip chip-pass">Functional Location</span><span class="chip chip-pass">Equipment</span><span class="chip chip-learn">SAP BTP CPI</span><span class="chip chip-learn">RFC and BAPI</span></div>
           </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">📗</div>
-            <div>
-              <div class="highlight-title">Introduction to Microsoft Excel</div>
-              <div class="highlight-sub">Simplilearn</div>
-            </div>
+          <div class="skill-row">
+            <h3>Business analysis</h3>
+            <div class="domains"><span class="chip chip-pass">Requirement gathering</span><span class="chip chip-pass">BRD</span><span class="chip chip-pass">JIRA</span><span class="chip chip-pass">Design to build traceability</span><span class="chip chip-pass">Process mapping</span><span class="chip chip-pass">Agile</span></div>
           </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">💼</div>
-            <div>
-              <div class="highlight-title">Deloitte Australia Technology Job Simulation</div>
-              <div class="highlight-sub">Forage</div>
-            </div>
+          <div class="skill-row">
+            <h3>Development</h3>
+            <div class="domains"><span class="chip chip-pass">MERN stack</span><span class="chip chip-pass">REST APIs</span><span class="chip chip-pass">JWT</span><span class="chip chip-pass">Prompt engineering</span><span class="chip chip-pass">LLM APIs</span><span class="chip chip-pass">DSA in C++</span><span class="chip chip-pass">Git and GitHub</span><span class="chip chip-pass">Vercel</span><span class="chip chip-pass">Render</span><span class="chip chip-pass">Postman</span></div>
           </div>
+          <div class="skill-row">
+            <h3>Learning now</h3>
+            <div class="domains"><span class="chip chip-learn">Advanced Excel</span><span class="chip chip-learn">Data modeling</span><span class="chip chip-learn">SAP PP and BOM in depth</span><span class="chip chip-learn">System design</span><span class="chip chip-learn">NLP and LLMs</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-wrap">
-      <p class="section-label reveal">Let's Talk</p>
-      <h2 class="section-title reveal">Get In Touch</h2>
-
-      <div class="contact-inner">
-        <div class="reveal">
-          <p class="contact-text">
-            I'm actively looking for Data Analyst roles, with additional interest in Data Engineer and SDE opportunities. If you're a recruiter or developer who wants to collaborate, feel free to reach out.
-          </p>
-          <div class="social-links">
-            <a href="https://www.linkedin.com/in/aakash-sharma21" target="_blank" class="social-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn — /in/aakash-sharma21
-            </a>
-            <a href="https://github.com/aakashsharmatech21-netizen" target="_blank" class="social-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              GitHub — aakashsharmatech21-netizen
-            </a>
-            <a href="mailto:aakashsharma.tech21@gmail.com" class="social-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              Email — aakashsharma.tech21@gmail.com
-            </a>
-          </div>
+    <!-- Credentials -->
+    <section class="section" id="credentials">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Certifications and awards</h2>
+          <p>Newest first.</p>
         </div>
-
-        <div class="reveal reveal-delay-1">
-          <div class="contact-form">
-            <div class="form-group">
-              <label class="form-label">Name</label>
-              <input class="form-input" type="text" placeholder="Your name" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Email</label>
-              <input class="form-input" type="email" placeholder="your@email.com" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Message</label>
-              <textarea class="form-input" placeholder="What would you like to discuss?"></textarea>
-            </div>
-            <button class="btn btn-primary" style="align-self:flex-start;" onclick="submitForm()">Send Message</button>
-          </div>
+        <div class="creds">
+          <ul class="cred-list">
+            <li><span class="what">MDO Certification</span><span class="who">Prospecta, Nov 2026</span></li>
+            <li><span class="what">Data Analysis with Python (300 hours)</span><span class="who">freeCodeCamp, Aug 2026</span></li>
+            <li><span class="what">Intro to SQL and Intro to Microsoft Excel</span><span class="who">Simplilearn, Aug 2026</span></li>
+            <li><span class="what">Deloitte Australia Technology Job Simulation</span><span class="who">Forage, Jun 2026</span></li>
+            <li><span class="what">Power BI Master Class</span><span class="who">Emerging India Analytics, Jan 2026</span></li>
+            <li><span class="what">Python for Data Science and AI</span><span class="who">Coursera, Nov 2025</span></li>
+            <li><span class="what">Big Data and Data Science Bootcamp</span><span class="who">C-DAC Noida, May 2025</span></li>
+          </ul>
+          <ul class="cred-list">
+            <li><span class="what">1st place, college hackathon (Smart Notes Platform)</span><span class="who">RKGIT, Apr 2026</span></li>
+            <li><span class="what">Ranked #1 of 45+ interns</span><span class="who">InAmigos Foundation, Jul 2026</span></li>
+            <li><span class="what">Cultural Council winner, guitar performance</span><span class="who">RKGIT</span></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="wrap about">
+        <h2 class="about-title">About</h2>
+        <div class="about-text">
+          <p>I like data that people can trust, and I like seeing where it breaks.</p>
+          <p>I am a final-year B.Tech CSE (Data Science) student at Raj Kumar Goel Institute of Technology, Ghaziabad (AKTU), graduating in 2027, and part of the Super60 placement batch. My main work is data analytics with SQL, Python and Power BI, and master data governance on SAP at Prospecta. I also build full-stack apps to present analysis, and keep my DSA sharp in C++.</p>
+          <p>Away from the screen I play guitar and synthesizer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>I am looking for data analyst, master data, SAP and business analyst roles. Recruiters and builders, send me a message.</p>
+        </div>
+        <div class="contact-grid">
+          <ul class="contact-links">
+            <li><a href="mailto:aakashsharma.tech21@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>aakashsharma.tech21@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/aakash-sharma21" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</a></li>
+            <li><a href="https://github.com/aakashsharmatech21-netizen" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a></li>
+          </ul>
+          <form class="form" id="contact-form" novalidate>
+            <label>Name<input name="name" type="text" placeholder="Your name" required /></label>
+            <label>Email<input name="email" type="email" placeholder="you@company.com" required /></label>
+            <label class="full">Message<textarea name="message" placeholder="What would you like to talk about?" required></textarea></label>
+            <div class="form-actions">
+              <button class="btn btn-solid" type="submit">Send message</button>
+              <span class="form-status" id="form-status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <p>© 2025 Aakash Sharma. Built with HTML, CSS & JS.</p>
-    <p>Ghaziabad, UP · <a href="mailto:aakashsharma.tech21@gmail.com">aakashsharma.tech21@gmail.com</a></p>
+    <div class="wrap">
+      <span>© 2026 Aakash Sharma</span>
+      <span>Ghaziabad, Uttar Pradesh</span>
+    </div>
   </footer>
 
   <script>
-    // Scroll reveal
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
+    // Profile record: tick each field like a validation run
+    const rows = [...document.querySelectorAll('#record .record-row')];
+    const result = document.getElementById('record-result');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timers = [];
+
+    function runChecks() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      rows.forEach(r => r.classList.remove('ok'));
+      result.textContent = 'Checking ' + rows.length + ' fields';
+      const step = calm ? 0 : 320;
+      rows.forEach((r, i) => {
+        timers.push(setTimeout(() => r.classList.add('ok'), step * (i + 1)));
       });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => observer.observe(el));
+      timers.push(setTimeout(() => {
+        result.innerHTML = '<strong>' + rows.length + ' of ' + rows.length + ' checks passed</strong>';
+      }, step * (rows.length + 1)));
+    }
+    document.getElementById('rerun').addEventListener('click', runChecks);
+    runChecks();
 
-    async function submitForm() {
-  const data = {
-    name: document.querySelectorAll('.form-input')[0].value,
-    email: document.querySelectorAll('.form-input')[1].value,
-    message: document.querySelectorAll('.form-input')[2].value,
-  };
-  await fetch('https://formspree.io/f/xvzdbgoe', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
-  alert('Message sent!');
-}
-
-    // Hero elements animate on load
-    document.querySelectorAll('#hero .hero-tag, #hero .hero-name, #hero .hero-role, #hero .hero-bio, #hero .hero-cta').forEach((el, i) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-      el.style.transitionDelay = `${i * 0.1}s`;
-      setTimeout(() => {
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
-      }, 100);
+    // Contact form (Formspree)
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      if (!data.name || !data.email || !data.message) {
+        status.textContent = 'Fill in your name, email and message.';
+        return;
+      }
+      if (!/^\S+@\S+\.\S+$/.test(data.email)) {
+        status.textContent = 'Enter a valid email address.';
+        return;
+      }
+      status.textContent = 'Sending...';
+      try {
+        const res = await fetch('https://formspree.io/f/xvzdbgoe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = 'Message sent. I will reply by email.';
+      } catch {
+        status.textContent = 'Message not sent. Email me at aakashsharma.tech21@gmail.com instead.';
+      }
     });
   </script>
-
 </body>
 </html>
